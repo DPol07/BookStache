@@ -1,7 +1,7 @@
 import React from 'react';
-import { Barcode, BookOpen, LibraryBig, NotebookPen, ScanBarcode, Search } from 'lucide-react';
+import { Barcode, BookOpen, NotebookPen, Search } from 'lucide-react';
 import BookCoverImage from './BookCoverImage';
-import stillLife from '../assets/reading-still-life.webp';
+import librarian from '../assets/bookstache-librarian.webp';
 
 const entryMethods = [
   { tab: 'isbn', icon: Barcode, title: 'Zadat ISBN', description: 'Dohledat knihu podle čísla ISBN.' },
@@ -15,20 +15,20 @@ export default function MainScreen({ books, onStartScan, onOpenManualInput, onOp
       <section className="reading-plate" aria-labelledby="home-title">
         <div className="plate-copy">
           <p className="plate-kicker">Osobní knižní katalog</p>
-          <h1 id="home-title">Vaše knihy<br /><em>na jednom místě.</em></h1>
+          <h1 id="home-title">Vaše knihy<br /><em>pod knírem.</em></h1>
           <p className="plate-intro">Naskenujte čárový kód knihy. BookStache dohledá její údaje a vy si ji uložíte do knihovny.</p>
           <button type="button" className="scan-button" onClick={onStartScan}>
-            <ScanBarcode aria-hidden="true" />Naskenovat knihu
+            <span className="scan-mark" aria-hidden="true"><span className="stache" /></span>Naskenovat knihu
           </button>
         </div>
         <div className="plate-art" aria-hidden="true">
-          <img src={stillLife} alt="" width="960" height="640" fetchPriority="high" />
+          <img src={librarian} alt="" width="1020" height="680" fetchPriority="high" />
         </div>
         <span className="plate-bookmark" aria-hidden="true" />
       </section>
 
       <section className="home-section" aria-labelledby="methods-title">
-        <h2 id="methods-title">Další způsoby přidání</h2>
+        <h2 id="methods-title">Přidat bez skeneru</h2>
         <div className="method-grid">
           {entryMethods.map(({ tab, icon: Icon, title, description }) => (
             <button type="button" className={`method-card method-${tab}`} key={tab} onClick={() => onOpenManualInput(tab)}>
@@ -51,7 +51,7 @@ export default function MainScreen({ books, onStartScan, onOpenManualInput, onOp
         </div>
         {books.length === 0 ? (
           <div className="empty-shelf">
-            <LibraryBig className="empty-icon" aria-hidden="true" />
+            <span className="catalogue-seal" aria-hidden="true"><span className="stache" /></span>
             <div>
               <h3>Zatím tu není žádná kniha</h3>
               <p>Jakmile přidáte první knihu, objeví se na této polici.</p>

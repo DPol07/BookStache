@@ -268,10 +268,10 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
   return (
     <div style={{ backgroundColor: 'var(--paper)', color: 'var(--ink)' }} role="dialog" data-dialog="scanner" tabIndex={-1} aria-modal="true" aria-label="Skenování knihy" className="book-dialog scanner-dialog fixed inset-0 z-50 flex flex-col animate-fadeIn">
       {/* Top Header */}
-      <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="scanner-header flex items-center justify-between p-4 border-b z-20">
+      <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="scanner-header flex items-center justify-between p-4 border-b z-20">
         <div className="flex items-center gap-2">
           {scanMode === 'barcode' ? (
-            <Barcode className="w-5 h-5" style={{ color: 'var(--muted)' }} />
+            <span className="stache scanner-stache" aria-hidden="true" />
           ) : (
             <ScanText className="w-5 h-5" style={{ color: 'var(--muted)' }} />
           )}
@@ -281,7 +281,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
         </div>
         <button
           onClick={() => handleSafeClose()}
-          style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+          style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
           className="p-2 rounded-full transition-colors cursor-pointer hover:opacity-90"
           data-dialog-close aria-label="Zavřít"
         >
@@ -290,13 +290,13 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
       </div>
 
       {/* Mode Switcher Tabs */}
-      <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="px-4 py-2 border-b z-20">
+      <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="px-4 py-2 border-b z-20">
         <div style={{ backgroundColor: 'var(--paper)', borderColor: 'var(--line)' }} className="grid grid-cols-2 p-1 rounded-2xl border text-xs font-bold max-w-sm mx-auto">
           <button
             aria-pressed={scanMode === 'barcode'}
             onClick={() => setScanMode('barcode')}
             style={{
-              backgroundColor: scanMode === 'barcode' ? 'var(--forest)' : 'transparent',
+              backgroundColor: scanMode === 'barcode' ? 'var(--accent-ink)' : 'transparent',
               color: scanMode === 'barcode' ? 'var(--paper)' : 'var(--muted)',
             }}
             className="py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
@@ -309,7 +309,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
             aria-pressed={scanMode === 'ocr'}
             onClick={() => setScanMode('ocr')}
             style={{
-              backgroundColor: scanMode === 'ocr' ? 'var(--forest)' : 'transparent',
+              backgroundColor: scanMode === 'ocr' ? 'var(--accent-ink)' : 'transparent',
               color: scanMode === 'ocr' ? 'var(--paper)' : 'var(--muted)',
             }}
             className="py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
@@ -341,7 +341,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
               <div className="absolute -bottom-0.5 -right-0.5 w-7 h-7 border-b-4 border-r-4 border-white rounded-br-2xl pointer-events-none" />
             </div>
 
-            <p style={{ backgroundColor: 'var(--sage)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="mt-6 text-xs font-semibold px-4 py-2 rounded-full border text-center shadow-md">
+            <p style={{ backgroundColor: 'var(--parchment)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="mt-6 text-xs font-semibold px-4 py-2 rounded-full border text-center shadow-md">
               {scanMode === 'barcode'
                 ? 'Umístěte čárový kód knihy do rámečku'
                 : 'Zaměřte tištěný text „ISBN...“ do rámečku a stiskněte „Rozpoznat kamerou“'}
@@ -434,7 +434,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
                 <button
                   type="button"
                   onClick={() => setShowOcrConfirmation(false)}
-                  style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+                  style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                   className="flex-1 py-2.5 font-semibold text-xs rounded-xl border transition-colors cursor-pointer"
                 >
                   Znovu
@@ -443,7 +443,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
                   type="button"
                   onClick={handleConfirmOcrIsbn}
                   disabled={!ocrManualEdit.trim()}
-                  style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)', opacity: ocrManualEdit.trim() ? 1 : 0.6 }}
+                  style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)', opacity: ocrManualEdit.trim() ? 1 : 0.6 }}
                   className="flex-1 py-2.5 font-bold text-xs rounded-xl transition-all  flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Search className="w-3.5 h-3.5" />
@@ -457,7 +457,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
         {/* Camera Error Fallback View */}
         {scannerError && (
           <div style={{ backgroundColor: 'var(--paper)', color: 'var(--ink)' }} className="absolute inset-0 p-6 flex flex-col items-center justify-center text-center gap-4">
-            <div style={{ backgroundColor: 'var(--sage)', borderColor: '#D97706' }} className="p-4 text-amber-600 rounded-full border">
+            <div style={{ backgroundColor: 'var(--parchment)', borderColor: '#D97706' }} className="p-4 text-amber-600 rounded-full border">
               <AlertCircle className="w-10 h-10" />
             </div>
             <div>
@@ -471,7 +471,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
       </div>
 
       {/* Bottom Controls */}
-      <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="scanner-controls p-4 border-t flex flex-col gap-3 z-20">
+      <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="scanner-controls p-4 border-t flex flex-col gap-3 z-20">
         {/* Hidden File inputs */}
         <input
           type="file"
@@ -501,7 +501,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
 
             <button
               onClick={() => handleSafeClose(onOpenManualInput)}
-              style={{ backgroundColor: 'var(--forest)', borderColor: 'var(--forest)', color: 'var(--paper)' }}
+              style={{ backgroundColor: 'var(--accent-ink)', borderColor: 'var(--accent-ink)', color: 'var(--paper)' }}
               className="py-3 px-4 font-bold text-xs rounded-xl border flex items-center justify-center gap-2 cursor-pointer hover:opacity-90"
             >
               <Keyboard className="w-4 h-4" />
@@ -513,7 +513,7 @@ export default function ScannerModal({ isOpen, onClose, onScanSuccess, onOpenMan
             <button
               onClick={handleCaptureCameraOcr}
               disabled={isOcrProcessing || !!scannerError}
-              style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)', opacity: isOcrProcessing || scannerError ? 0.6 : 1 }}
+              style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)', opacity: isOcrProcessing || scannerError ? 0.6 : 1 }}
               className="py-3 px-4 font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 font-serif"
             >
               <Camera className="w-4 h-4" />

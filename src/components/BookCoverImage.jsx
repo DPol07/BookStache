@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen } from 'lucide-react';
 
 /**
  * Robust Book Cover Image Component:
@@ -79,11 +78,11 @@ export default function BookCoverImage({
       <div
         aria-hidden="true"
         className={`cloth-cover ${size === 'thumb' ? 'cloth-cover-thumb' : ''} ${placeholderClassName}`}
-        style={{ backgroundColor: book?.customCoverColor || 'var(--forest)' }}
+        style={{ backgroundColor: book?.customCoverColor || 'var(--accent-ink)' }}
       >
         <span className="cloth-cover-author">{book?.author}</span>
         <span className="cloth-cover-title">{book?.title}</span>
-        <BookOpen size={18} strokeWidth={1.25} />
+        <span className="stache cover-stache" />
       </div>
     );
   }

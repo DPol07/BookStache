@@ -140,7 +140,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
         {/* Top-Right 'X' Close Button */}
         <button
           onClick={onClose}
-          style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+          style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
           className="absolute top-3.5 right-3.5 z-20 p-2 rounded-full cursor-pointer hover:opacity-90"
           data-dialog-close aria-label="Zavřít"
         >
@@ -152,7 +152,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
           {/* Header Section */}
           <div className="dialog-book-hero flex gap-4 items-center pt-2">
             {/* Book Cover / Placeholder */}
-            <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="dialog-cover relative w-28 h-40 shrink-0 overflow-hidden border flex items-center justify-center">
+            <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="dialog-cover relative w-28 h-40 shrink-0 overflow-hidden border flex items-center justify-center">
               <BookCoverImage
                 book={isEditing ? { ...book, customCoverColor: editForm.customCoverColor } : book}
                 size="normal"
@@ -162,7 +162,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
             {/* Title & Author Header */}
             <div className="space-y-1.5 flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span style={{ backgroundColor: 'var(--sage)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="book-status inline-block text-xs font-bold ">
+                <span style={{ backgroundColor: 'var(--parchment)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="book-status inline-block text-xs font-bold ">
                   {isEditing ? 'Úprava knihy' : 'Detail knihy'}
                 </span>
               </div>
@@ -323,7 +323,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
                         style={{
                           backgroundColor: c.bg,
                           borderColor: editForm.customCoverColor === c.bg ? 'var(--paper)' : 'transparent',
-                          outline: editForm.customCoverColor === c.bg ? '2px solid var(--forest)' : 'none',
+                          outline: editForm.customCoverColor === c.bg ? '2px solid var(--accent-ink)' : 'none',
                         }}
                         className="w-7 h-7 rounded-full border-2 transition-transform cursor-pointer"
                         title={c.name}
@@ -338,7 +338,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+                  style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                   className="flex-1 py-3 font-semibold text-xs rounded-xl border transition-colors cursor-pointer"
                 >
                   Zrušit úpravy
@@ -347,7 +347,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
                   type="submit"
                   disabled={!editForm.title.trim()}
                   style={{
-                    backgroundColor: editSuccess ? '#15803D' : 'var(--forest)',
+                    backgroundColor: editSuccess ? '#15803D' : 'var(--accent-ink)',
                     color: 'var(--paper)',
                   }}
                   className="flex-1 py-3 font-bold text-xs rounded-xl transition-all  flex items-center justify-center gap-2 cursor-pointer"
@@ -450,7 +450,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
 
         {/* Bottom Actions */}
         {!isEditing && (
-          <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="dialog-actions p-4 border-t flex items-center justify-between gap-3 shrink-0">
+          <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="dialog-actions p-4 border-t flex items-center justify-between gap-3 shrink-0">
             <button
               onClick={() => onDeleteBook(book.id)}
               style={{ backgroundColor: '#B91C1C', color: 'var(--paper)' }}
@@ -463,7 +463,7 @@ export default function BookDetailModal({ isOpen, book, onClose, onDeleteBook, o
             <div className="flex items-center gap-2">
               <button
                 onClick={handleStartEdit}
-                style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+                style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
                 className="py-3 px-4 font-bold text-xs rounded-xl transition-colors  flex items-center gap-1.5 cursor-pointer hover:opacity-90"
               >
                 <Edit3 className="w-4 h-4" />

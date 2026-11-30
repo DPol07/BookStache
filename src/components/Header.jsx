@@ -8,7 +8,7 @@ export default function Header({ libraryCount, onOpenLibrary }) {
       <div className="page-width header-inner">
         <a className="wordmark" href="#prehled" aria-label="BookStache – přehled">
           <img src={mark} width="39" height="39" alt="" />
-          <span>BookStache</span>
+          <span>Book<em>Stache</em></span>
         </a>
         <nav className="header-nav" aria-label="Hlavní navigace">
           <a className="nav-item current" href="#prehled" aria-current="page">

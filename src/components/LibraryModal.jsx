@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import {
   X,
   Search,
-  Library,
   Trash2,
   Book,
   ScanLine,
@@ -129,7 +128,7 @@ export default function LibraryModal({
 
           {books.length === 0 ? (
             <div className="library-empty">
-              <div className="library-empty-mark"><Library size={40} strokeWidth={1.25} /></div>
+              <div className="library-empty-mark"><span className="stache" aria-hidden="true" /></div>
               <h3>Knihovna je zatím prázdná</h3>
               <p>Naskenujte čárový kód své první knihy nebo zadejte její údaje ručně.</p>
               <div className="library-empty-actions">

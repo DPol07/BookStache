@@ -151,7 +151,7 @@ export default function ManualBookModal({
         {/* Top-Right 'X' Close Button */}
         <button
           onClick={onClose}
-          style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+          style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
           className="absolute top-3.5 right-3.5 z-20 p-2 rounded-full cursor-pointer hover:opacity-90"
           data-dialog-close aria-label="Zavřít"
         >
@@ -160,12 +160,12 @@ export default function ManualBookModal({
 
         {/* Header Tabs */}
         <div
-          style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }}
+          style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }}
           className="manual-header p-4 pt-5 border-b shrink-0"
         >
           <div className="flex items-center gap-3 mb-4 pr-10">
             <div
-              style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+              style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
               className="p-2.5 rounded-xl"
             >
               <BookPlus className="w-5 h-5" />
@@ -189,7 +189,7 @@ export default function ManualBookModal({
               aria-pressed={activeTab === 'isbn'}
               onClick={() => onTabChange('isbn')}
               style={{
-                backgroundColor: activeTab === 'isbn' ? 'var(--forest)' : 'transparent',
+                backgroundColor: activeTab === 'isbn' ? 'var(--accent-ink)' : 'transparent',
                 color: activeTab === 'isbn' ? 'var(--paper)' : 'var(--muted)',
               }}
               className="py-2 px-1 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
@@ -202,7 +202,7 @@ export default function ManualBookModal({
               aria-pressed={activeTab === 'search'}
               onClick={() => onTabChange('search')}
               style={{
-                backgroundColor: activeTab === 'search' ? 'var(--forest)' : 'transparent',
+                backgroundColor: activeTab === 'search' ? 'var(--accent-ink)' : 'transparent',
                 color: activeTab === 'search' ? 'var(--paper)' : 'var(--muted)',
               }}
               className="py-2 px-1 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
@@ -215,7 +215,7 @@ export default function ManualBookModal({
               aria-pressed={activeTab === 'manual'}
               onClick={() => onTabChange('manual')}
               style={{
-                backgroundColor: activeTab === 'manual' ? 'var(--forest)' : 'transparent',
+                backgroundColor: activeTab === 'manual' ? 'var(--accent-ink)' : 'transparent',
                 color: activeTab === 'manual' ? 'var(--paper)' : 'var(--muted)',
               }}
               className="py-2 px-1 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
@@ -259,7 +259,7 @@ export default function ManualBookModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+                    style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     className="flex-1 py-3.5 font-semibold text-xs rounded-xl border transition-colors cursor-pointer"
                   >
                     Zrušit
@@ -267,7 +267,7 @@ export default function ManualBookModal({
                   <button
                     type="submit"
                     disabled={!isbn.trim()}
-                    style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)', opacity: isbn.trim() ? 1 : 0.6 }}
+                    style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)', opacity: isbn.trim() ? 1 : 0.6 }}
                     className="flex-1 py-3.5 font-bold text-xs rounded-xl transition-all  cursor-pointer"
                   >
                     Vyhledat knihu
@@ -374,7 +374,7 @@ export default function ManualBookModal({
                 <button
                   type="submit"
                   disabled={!searchQuery.trim() || isSearching}
-                  style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)', opacity: searchQuery.trim() ? 1 : 0.6 }}
+                  style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)', opacity: searchQuery.trim() ? 1 : 0.6 }}
                   className="px-5 py-3 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5  cursor-pointer"
                 >
                   {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
@@ -417,10 +417,10 @@ export default function ManualBookModal({
                       key={b.id}
                       onClick={() => handleSelectOnlineResult(b)}
                         style={{ backgroundColor: 'var(--paper)', borderColor: 'var(--line)' }}
-                      className="p-3 border rounded-xl flex items-center gap-3 cursor-pointer hover:border-[var(--forest)] transition-all group"
+                      className="p-3 border rounded-xl flex items-center gap-3 cursor-pointer hover:border-[var(--accent-ink)] transition-all group"
                     >
                       <div
-                        style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }}
+                        style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }}
                         className="w-12 h-16 shrink-0 rounded-lg overflow-hidden border flex items-center justify-center relative"
                       >
                         <BookCoverImage book={b} size="thumb" />
@@ -441,7 +441,7 @@ export default function ManualBookModal({
                       <button
                         aria-label={`Vybrat knihu ${b.title}`}
                         type="button"
-                        style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+                        style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
                         className="px-3 py-1.5 rounded-xl text-xs font-bold  shrink-0"
                       >
                         Vybrat
@@ -589,7 +589,7 @@ export default function ManualBookModal({
                       style={{
                         backgroundColor: c.bg,
                         borderColor: manualForm.coverColor === c.bg ? 'var(--paper)' : 'transparent',
-                        outline: manualForm.coverColor === c.bg ? '2px solid var(--forest)' : 'none',
+                        outline: manualForm.coverColor === c.bg ? '2px solid var(--accent-ink)' : 'none',
                       }}
                       className="w-8 h-8 rounded-full border-2 transition-transform cursor-pointer"
                       title={c.name}
@@ -603,7 +603,7 @@ export default function ManualBookModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+                  style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                   className="flex-1 py-3.5 font-semibold text-xs rounded-xl border transition-colors cursor-pointer"
                 >
                   Zrušit
@@ -612,7 +612,7 @@ export default function ManualBookModal({
                   type="submit"
                   disabled={!manualForm.title.trim() || manualSaved}
                   style={{
-                    backgroundColor: manualSaved ? '#15803D' : 'var(--forest)',
+                    backgroundColor: manualSaved ? '#15803D' : 'var(--accent-ink)',
                     color: 'var(--paper)',
                     opacity: manualForm.title.trim() ? 1 : 0.6,
                   }}
