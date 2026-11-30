@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Book } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 
 /**
  * Robust Book Cover Image Component:
@@ -75,45 +75,15 @@ export default function BookCoverImage({
   };
 
   if (!currentUrl || hasFailedAll) {
-    const bgColor = book?.customCoverColor || '#F2E8D8';
-    const isCustomDark = !!book?.customCoverColor;
-    const textColor = isCustomDark ? '#FAF6F0' : '#3D2314';
-    const subtextColor = isCustomDark ? '#F2E8D8' : '#5C3A24';
-
-    if (size === 'thumb') {
-      return (
-        <div
-          className={`flex flex-col items-center justify-center p-1 text-[9px] text-center w-full h-full ${placeholderClassName}`}
-          style={{ backgroundColor: bgColor, color: textColor }}
-        >
-          <Book className="w-5 h-5 mb-0.5" style={{ color: subtextColor }} />
-          <span className="line-clamp-2 leading-tight text-[8px] font-serif">{book?.title}</span>
-        </div>
-      );
-    }
-
     return (
       <div
-        style={{ backgroundColor: bgColor, color: textColor }}
-        className={`flex flex-col items-center justify-between p-3 text-center w-full h-full ${placeholderClassName}`}
+        aria-hidden="true"
+        className={`cloth-cover ${size === 'thumb' ? 'cloth-cover-thumb' : ''} ${placeholderClassName}`}
+        style={{ backgroundColor: book?.customCoverColor || 'var(--forest)' }}
       >
-        <div style={{ backgroundColor: isCustomDark ? '#FAF6F0' : '#4A2E1B', color: isCustomDark ? '#3D2314' : '#FAF6F0' }} className="p-1.5 rounded-full mt-2">
-          <Book className="w-6 h-6" />
-        </div>
-        <div className="space-y-1 my-auto">
-          <span className="text-[10px] font-bold leading-snug line-clamp-3 block px-1 font-serif">
-            {book?.title}
-          </span>
-          <span style={{ color: subtextColor }} className="text-[9px] truncate max-w-full block px-1">
-            {book?.author}
-          </span>
-        </div>
-        <span
-          style={{ color: isCustomDark ? '#FAF6F0' : '#8C593B', borderColor: isCustomDark ? 'rgba(255,255,255,0.2)' : '#E6D7C3' }}
-          className="text-[8px] font-mono border-t pt-1 w-full truncate"
-        >
-          {book?.isbn || 'Bez ISBN'}
-        </span>
+        <span className="cloth-cover-author">{book?.author}</span>
+        <span className="cloth-cover-title">{book?.title}</span>
+        <BookOpen size={18} strokeWidth={1.25} />
       </div>
     );
   }
