@@ -48,14 +48,14 @@ export default function BookResultModal({
           {/* Top-Right 'X' Close Button */}
           <button
             onClick={onClose}
-            style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+            style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
             className="absolute top-4 right-4 p-2 rounded-full cursor-pointer"
             data-dialog-close aria-label="Zavřít"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--muted)' }} className="w-14 h-14 mx-auto mb-4 rounded-xl border flex items-center justify-center">
+          <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--muted)' }} className="w-14 h-14 mx-auto mb-4 rounded-xl border flex items-center justify-center">
             <AlertTriangle className="w-7 h-7" />
           </div>
 
@@ -67,7 +67,7 @@ export default function BookResultModal({
           <div className="space-y-3">
             <button
               onClick={onRetryScan}
-              style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+              style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
               className="w-full py-3.5 px-4 font-semibold rounded-xl flex items-center justify-center gap-2 text-xs  cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
@@ -79,7 +79,7 @@ export default function BookResultModal({
                 onClose();
                 onOpenManualInput();
               }}
-              style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+              style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               className="w-full py-3 px-4 font-semibold rounded-xl border text-xs cursor-pointer"
             >
               Zadat ISBN ručně
@@ -109,7 +109,7 @@ export default function BookResultModal({
         {/* Top-Right 'X' Close Button */}
         <button
           onClick={onClose}
-          style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+          style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
           className="absolute top-3.5 right-3.5 z-20 p-2 rounded-full cursor-pointer"
           data-dialog-close aria-label="Zavřít"
         >
@@ -121,11 +121,11 @@ export default function BookResultModal({
           {/* Duplicate Notice Banner */}
           {isDuplicate && (
             <div
-              style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+              style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               className="p-3.5 rounded-xl border flex items-center gap-3 text-left"
             >
               <div
-                style={{ backgroundColor: 'var(--forest)', color: 'var(--paper)' }}
+                style={{ backgroundColor: 'var(--accent-ink)', color: 'var(--paper)' }}
                 className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               >
                 <BookmarkCheck className="w-5 h-5" />
@@ -144,7 +144,7 @@ export default function BookResultModal({
           {/* Cover & Hero Section */}
           <div className="dialog-book-hero flex gap-4 items-center pt-1">
             {/* Book Cover / Placeholder */}
-            <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="dialog-cover relative w-28 h-40 shrink-0 overflow-hidden border flex items-center justify-center">
+            <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="dialog-cover relative w-28 h-40 shrink-0 overflow-hidden border flex items-center justify-center">
               <BookCoverImage
                 book={book}
                 size="normal"
@@ -154,7 +154,7 @@ export default function BookResultModal({
 
             {/* Title & Author Header */}
             <div className="space-y-1.5 flex-1">
-              <span style={{ backgroundColor: 'var(--sage)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="book-status inline-block text-xs font-bold ">
+              <span style={{ backgroundColor: 'var(--parchment)', color: 'var(--ink)', borderColor: 'var(--line)' }} className="book-status inline-block text-xs font-bold ">
                 {isDuplicate ? 'Kniha v knihovně' : 'Naskenovaná kniha'}
               </span>
               <h2 style={{ color: 'var(--ink)' }} className="text-3xl font-medium font-serif leading-tight">
@@ -235,7 +235,7 @@ export default function BookResultModal({
         </div>
 
         {/* Bottom Action Bar */}
-        <div style={{ backgroundColor: 'var(--sage)', borderColor: 'var(--line)' }} className="dialog-actions p-4 border-t flex items-center gap-3 shrink-0">
+        <div style={{ backgroundColor: 'var(--parchment)', borderColor: 'var(--line)' }} className="dialog-actions p-4 border-t flex items-center gap-3 shrink-0">
           <button
             onClick={onClose}
             style={{ backgroundColor: 'var(--paper)', borderColor: 'var(--line)', color: 'var(--ink)' }}
@@ -248,7 +248,7 @@ export default function BookResultModal({
             <button
               onClick={() => onOpenExistingBook(existingDuplicate)}
               style={{
-                backgroundColor: 'var(--forest)',
+                backgroundColor: 'var(--accent-ink)',
                 color: 'var(--paper)',
               }}
               className="flex-1 py-3.5 px-4 font-semibold text-xs rounded-xl flex items-center justify-center gap-2  cursor-pointer"
@@ -261,7 +261,7 @@ export default function BookResultModal({
               onClick={handleSave}
               disabled={isSaved}
               style={{
-                backgroundColor: isSaved ? '#15803D' : 'var(--forest)',
+                backgroundColor: isSaved ? '#15803D' : 'var(--accent-ink)',
                 color: 'var(--paper)'
               }}
               className="flex-1 py-3.5 px-4 font-semibold text-xs rounded-xl flex items-center justify-center gap-2  cursor-pointer"
