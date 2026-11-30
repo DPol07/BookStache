@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import useDialogFocus from './useDialogFocus';
 import Header from './components/Header';
 import MainScreen from './components/MainScreen';
 import ScannerModal from './components/ScannerModal';
@@ -11,25 +12,28 @@ import { fetchBookByIsbn } from './services/bookApi';
 import { getSavedBooks, saveBook, deleteBook, updateBook, findDuplicateBook } from './services/storage';
 
 export default function App() {
-  const [libraryBooks, setLibraryBooks] = useState([]);
+  const [libraryBooks, setLibraryBooks] = useState(getSavedBooks);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
-  const [isManualInputOpen, setIsManualInputOpen] = useState(false);
+  const [manualTab, setManualTab] = useState(null);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
 
   const [isLoadingBook, setIsLoadingBook] = useState(false);
   const [scannedBookResult, setScannedBookResult] = useState(null); // { book, searched: bool }
   const [selectedBookForDetail, setSelectedBookForDetail] = useState(null);
 
-  // Load saved books from localStorage on mount
-  useEffect(() => {
-    const saved = getSavedBooks();
-    setLibraryBooks(saved);
-  }, []);
+  let dialogKey = null;
+  if (selectedBookForDetail) dialogKey = 'detail';
+  else if (isLibraryOpen) dialogKey = 'library';
+  else if (isLoadingBook) dialogKey = 'loading';
+  else if (scannedBookResult) dialogKey = 'result';
+  else if (manualTab) dialogKey = 'manual';
+  else if (isScannerOpen) dialogKey = 'scanner';
+  useDialogFocus(dialogKey);
 
   // Handle ISBN search (from scanner or manual entry)
   const handleLookupIsbn = async (rawInput) => {
     setIsScannerOpen(false);
-    setIsManualInputOpen(false);
+    setManualTab(null);
     setIsLoadingBook(true);
 
     try {
@@ -67,7 +71,7 @@ export default function App() {
     saveBook(bookToSave);
     const updated = getSavedBooks();
     setLibraryBooks(updated);
-    setIsManualInputOpen(false);
+    setManualTab(null);
   };
 
   // Open existing book detail from duplicate detection notice
@@ -99,22 +103,20 @@ export default function App() {
   };
 
   return (
-    <div
-      style={{ backgroundColor: '#FAF6F0', color: '#3D2314' }}
-      className="min-h-screen flex flex-col font-sans"
-    >
-      {/* Header with Top Left "Knihovna" button */}
-      <Header
-        libraryCount={libraryBooks.length}
-        onOpenLibrary={() => setIsLibraryOpen(true)}
-      />
-
-      {/* Main Home Screen */}
-      <MainScreen
-        onStartScan={() => setIsScannerOpen(true)}
-        onOpenManualInput={() => setIsManualInputOpen(true)}
-        libraryCount={libraryBooks.length}
-      />
+    <>
+      <div inert={dialogKey !== null}>
+        <Header
+          libraryCount={libraryBooks.length}
+          onOpenLibrary={() => setIsLibraryOpen(true)}
+        />
+        <MainScreen
+          books={libraryBooks}
+          onStartScan={() => setIsScannerOpen(true)}
+          onOpenManualInput={setManualTab}
+          onOpenLibrary={() => setIsLibraryOpen(true)}
+          onSelectBook={setSelectedBookForDetail}
+        />
+      </div>
 
       {/* Barcode Scanner Viewfinder Modal */}
       <ScannerModal
@@ -123,14 +125,16 @@ export default function App() {
         onScanSuccess={handleLookupIsbn}
         onOpenManualInput={() => {
           setIsScannerOpen(false);
-          setIsManualInputOpen(true);
+          setManualTab('isbn');
         }}
       />
 
       {/* Unified Manual Book & Search Entry Modal */}
       <ManualBookModal
-        isOpen={isManualInputOpen}
-        onClose={() => setIsManualInputOpen(false)}
+        isOpen={!!manualTab}
+        activeTab={manualTab}
+        onTabChange={setManualTab}
+        onClose={() => setManualTab(null)}
         onSubmitIsbn={handleLookupIsbn}
         onSaveDirectBook={handleSaveDirectBook}
       />
@@ -150,7 +154,7 @@ export default function App() {
         }}
         onOpenManualInput={() => {
           setScannedBookResult(null);
-          setIsManualInputOpen(true);
+          setManualTab('isbn');
         }}
       />
 
@@ -162,7 +166,7 @@ export default function App() {
         onSelectBook={(book) => setSelectedBookForDetail(book)}
         onDeleteBook={handleDeleteBook}
         onStartScan={() => setIsScannerOpen(true)}
-        onOpenManualInput={() => setIsManualInputOpen(true)}
+        onOpenManualInput={setManualTab}
       />
 
       {/* Book Detail Modal (from Library) */}
@@ -173,6 +177,6 @@ export default function App() {
         onDeleteBook={handleDeleteBook}
         onUpdateBook={handleUpdateBook}
       />
-    </div>
+    </>
   );
 }
